@@ -426,7 +426,7 @@ html.night .snd-bar{background:rgba(232,160,184,.22)}
 .board-grid.fade{animation:boardIn .34s cubic-bezier(.22,.7,.3,1) both}
 @keyframes boardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .gcell{
-  position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+  position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;
   border:1px solid rgba(255,255,255,.6);
   background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(252,235,239,.72));
   box-shadow:0 4px 14px rgba(232,160,184,.15);
@@ -446,10 +446,10 @@ html.night .snd-bar{background:rgba(232,160,184,.22)}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   background:repeating-linear-gradient(135deg,rgba(255,248,250,.85) 0 10px,rgba(255,252,253,.9) 10px 20px);
 }
-.gcell.full{grid-column:auto;aspect-ratio:9/16}
+.gcell.full{grid-column:auto;aspect-ratio:4/5}
 .gcell.full img{height:100%;object-fit:contain}
 .board-grid.single{grid-template-columns:1fr 1fr}
-.board-grid.single .gcell{aspect-ratio:9/16}
+.board-grid.single .gcell{aspect-ratio:4/5}
 .board-grid.single .gcell img{height:100%;object-fit:contain;border-radius:14px}
 .gcell.ph b{font-size:12px;font-weight:600;color:#C2949C;letter-spacing:.04em}
 .gcell.ph span{font-size:10px;color:#CDB2B8}
@@ -2037,7 +2037,7 @@ window.addEventListener('resize', () => {
     '<button class="viewer-nav n" type="button" aria-label="下一张">›</button>' +
     '<div class="viewer-idx"></div>' +
     '<div class="viewer-ph"><b>图片位</b><span>待放入图片</span></div>' +
-    '<div class="viewer-tip">点空白处 / ✕ / ESC 关闭 · 左右箭头翻看</div>';
+    '<div class="viewer-tip">点空白处 / ✕ / ESC 关闭</div>';
   document.body.appendChild(viewer);
 
   const titleEl = modal.querySelector('#galTitle');
