@@ -396,6 +396,7 @@ html.night .snd-bar{background:rgba(232,160,184,.22)}
 .board-tip{
   margin:2px 0 8px 2px;font-size:10px;letter-spacing:.06em;color:#B492A0;
 }
+.board-tip.tight{margin:-2px 0 8px 2px}
 .board-tabs{
   display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
   margin:0 -14px;padding:2px 14px 10px;
@@ -432,7 +433,7 @@ html.night .snd-bar{background:rgba(232,160,184,.22)}
   cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease;
 }
 .gcell img{
-  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+  width:100%;height:100%;object-fit:contain;object-position:center;display:block;
   transition:transform .38s cubic-bezier(.2,.8,.3,1);
 }
 @media (hover:hover){
@@ -445,11 +446,11 @@ html.night .snd-bar{background:rgba(232,160,184,.22)}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   background:repeating-linear-gradient(135deg,rgba(255,248,250,.85) 0 10px,rgba(255,252,253,.9) 10px 20px);
 }
-.gcell.full{grid-column:span 2;aspect-ratio:auto}
-.gcell.full img{height:auto;object-fit:contain}
-.board-grid.single{grid-template-columns:1fr}
-.board-grid.single .gcell{aspect-ratio:auto}
-.board-grid.single .gcell img{height:auto;object-fit:contain;border-radius:14px}
+.gcell.full{grid-column:auto;aspect-ratio:4/5}
+.gcell.full img{height:100%;object-fit:contain}
+.board-grid.single{grid-template-columns:1fr 1fr}
+.board-grid.single .gcell{aspect-ratio:4/5}
+.board-grid.single .gcell img{height:100%;object-fit:contain;border-radius:14px}
 .gcell.ph b{font-size:12px;font-weight:600;color:#C2949C;letter-spacing:.04em}
 .gcell.ph span{font-size:10px;color:#CDB2B8}
 
@@ -494,6 +495,27 @@ html.night .snd-bar{background:rgba(232,160,184,.22)}
   position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
   font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.1em;
 }
+/* 灯箱左右翻看 */
+.viewer-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;border:0;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;padding-bottom:2px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  cursor:pointer;z-index:2;transition:background .18s,transform .18s;
+}
+.viewer-nav.p{left:10px}
+.viewer-nav.n{right:10px}
+.viewer.has-nav .viewer-nav{display:flex}
+.viewer-nav:active{background:rgba(255,255,255,.3);transform:translateY(-50%) scale(.9)}
+.viewer-idx{
+  position:absolute;top:calc(20px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  display:none;padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.16);color:rgba(255,255,255,.85);
+  font-size:11px;letter-spacing:.1em;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.viewer.has-nav .viewer-idx{display:block}
 /* ============ 发现：音乐播放器（两排紧凑版） ============ */
 .player{
   position:relative;
@@ -1234,6 +1256,14 @@ html.night .dock{
   border-color:rgba(232,160,184,.22);
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 技能卡可点击 */
+#view-me .hs-skill .pcard{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view-me .hs-skill .pcard:active{transform:scale(.96)}
+#view-me .hs-skill .pcard:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
+/* 光遇建模卡可点击 */
+#view-me .pcard[data-model]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view-me .pcard[data-model]:active{transform:scale(.96)}
+#view-me .pcard[data-model]:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1268,32 +1298,33 @@ html.night .dock{
     <div class="blk">
     <p class="gt"><i></i>技能</p>
     <div class="hs hs-skill">
-      <div class="pcard">
+      <div class="pcard" data-skill="yuliao">
         <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/></svg></span>
         <span class="pn">语聊</span>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-skill="hushui">
         <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A8 8 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6Z"/><path d="M16.5 4.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8Z"/></svg></span>
         <span class="pn">哄睡</span>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-skill="shudong">
         <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.9 4.1C11.4 4.5 5.3 9.6 4.9 18.3c8.7-.4 13.9-5.6 15-14.2Z"/><path d="M5.6 18.6C8.1 13.4 11.6 9.6 16.4 6.9"/></svg></span>
         <span class="pn">树洞</span>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-skill="chunxu">
         <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h15v9.2h-9L7 19v-3.8H4.5Z"/><path d="M8.6 10.6h.01M12 10.6h.01M15.4 10.6h.01"/></svg></span>
         <span class="pn">纯虚</span>
       </div>
     </div>
+    <p class="swipe-tip">点击对应板块查看详情</p>
     </div>
 
     <div class="blk">
     <p class="gt"><i></i>游戏</p>
     <div class="hs hs-game">
-      <div class="pcard">
+      <div class="pcard" data-model="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X2KIbSPW1orqmqx48vjcyeJ0nhg" role="button" tabindex="0">
         <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.4c1.7-1.3 2.2-3.2 1.3-5-.5-.9-1.3-1.5-1.3-1.5s-.8.6-1.3 1.5c-.9 1.8-.4 3.7 1.3 5Z"/><rect x="8.7" y="8.4" width="6.6" height="11.6" rx="2.5"/><path d="M12 12.4v4.4"/></svg></span>
         <span class="pn">光遇</span>
-        <span class="pp">常驻白斗花环</span>
+        <span class="pp">点击查看建模</span>
       </div>
       <div class="pcard">
         <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.4l1.2-8.2 4.2 3.3L12 5.4l3 7.1 4.2-3.3 1.2 8.2Z"/></svg></span>
@@ -1343,7 +1374,7 @@ html.night .dock{
     <div class="acc-list">
 
       <!-- 语聊 -->
-      <div class="acc" data-acc>
+      <div class="acc" data-acc data-key="yuliao">
         <button class="acc-head" type="button" aria-expanded="false">
           <span class="acc-ico rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/></svg></span>
           <span class="acc-title">语聊</span>
@@ -1360,7 +1391,7 @@ html.night .dock{
       </div>
 
       <!-- 哄睡 -->
-      <div class="acc" data-acc>
+      <div class="acc" data-acc data-key="hushui">
         <button class="acc-head" type="button" aria-expanded="false">
           <span class="acc-ico lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A8 8 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6Z"/><path d="M16.5 4.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8Z"/></svg></span>
           <span class="acc-title">哄睡</span>
@@ -1389,7 +1420,7 @@ html.night .dock{
       </div>
 
       <!-- 树洞 -->
-      <div class="acc" data-acc>
+      <div class="acc" data-acc data-key="shudong">
         <button class="acc-head" type="button" aria-expanded="false">
           <span class="acc-ico sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5c0-8 5.5-13.5 15-14 0 9.5-5.5 14-15 14Z"/><path d="M4.9 19.1c2.7-2.7 6.1-5.4 10-7.5"/></svg></span>
           <span class="acc-title">树洞</span>
@@ -1428,7 +1459,7 @@ html.night .dock{
       </div>
 
       <!-- 纯虚 -->
-      <div class="acc" data-acc>
+      <div class="acc" data-acc data-key="chunxu">
         <button class="acc-head" type="button" aria-expanded="false">
           <span class="acc-ico sand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h15v9.2h-9L7 19v-3.8H4.5Z"/><path d="M8.6 10.6h.01M12 10.6h.01M15.4 10.6h.01"/></svg></span>
           <span class="acc-title">纯虚</span>
@@ -1460,6 +1491,7 @@ html.night .dock{
         <div class="acc-panel">
           <div class="acc-inner">
             <p class="board-tip">点击对应技能查看板评（普陪算在游戏板评内）</p>
+            <p class="board-tip tight">部分板评需要点击放大查看完整内容</p>
             <div class="board-tabs" id="boardTabs">
               <button class="btab on" data-b="hushui" type="button">哄睡</button>
               <button class="btab" data-b="yuliao" type="button">语聊</button>
@@ -1870,6 +1902,56 @@ document.querySelectorAll('[data-acc]').forEach(acc => {
   });
 });
 
+/* ==================================================================
+   主页技能卡 → 发现页对应面板：切换 + 平滑滚动 + 自动展开
+   ================================================================== */
+(function skillJump(){
+  const cards = document.querySelectorAll('#view-me .hs-skill .pcard[data-skill]');
+  const accs  = [...document.querySelectorAll('.acc-list .acc[data-acc]')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function findAcc(key){
+    let el = document.querySelector('.acc-list .acc[data-key="' + key + '"]');
+    if(el) return el;
+    const order = ['yuliao','hushui','shudong','chunxu'];
+    const i = order.indexOf(key);
+    return i > -1 ? accs[i] : null;
+  }
+
+  function jump(key){
+    const acc = findAcc(key);
+    if(!acc) return;
+
+    /* 1) 切到发现页（render 内部会把滚动归零，便于随后平滑下移） */
+    render('discover', true);
+
+    /* 2) 等一帧让布局生效，再展开面板 */
+    requestAnimationFrame(function(){
+      const head  = acc.querySelector('.acc-head');
+      const panel = acc.querySelector('.acc-panel');
+      if(head && !acc.classList.contains('open')) head.click();
+      if(panel) panel.style.maxHeight = panel.scrollHeight + 'px';
+
+      /* 3) 展开后高度稳定了再滚动，落点补偿 80px 给顶部留白 */
+      setTimeout(function(){
+        if(panel) panel.style.maxHeight = panel.scrollHeight + 'px';
+        const top = acc.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+      }, 90);
+    });
+  }
+
+  cards.forEach(function(card){
+    const key = card.getAttribute('data-skill');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('click', function(){ jump(key); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jump(key); }
+    });
+  });
+})();
+
 /* 窗口尺寸变化时，把展开面板的高度重算一次 */
 let accResizeTimer;
 window.addEventListener('resize', () => {
@@ -1951,8 +2033,11 @@ window.addEventListener('resize', () => {
   viewer.className = 'viewer';
   viewer.innerHTML =
     '<button class="viewer-close" type="button" aria-label="关闭预览">✕</button>' +
+    '<button class="viewer-nav p" type="button" aria-label="上一张">‹</button>' +
+    '<button class="viewer-nav n" type="button" aria-label="下一张">›</button>' +
+    '<div class="viewer-idx"></div>' +
     '<div class="viewer-ph"><b>图片位</b><span>待放入图片</span></div>' +
-    '<div class="viewer-tip">点空白处 / ✕ / ESC 关闭</div>';
+    '<div class="viewer-tip">点空白处 / ✕ / ESC 关闭 · 左右箭头翻看</div>';
   document.body.appendChild(viewer);
 
   const titleEl = modal.querySelector('#galTitle');
@@ -2031,8 +2116,23 @@ window.addEventListener('resize', () => {
   /* --- 全屏看图（灯箱） --- */
   let lightImg = viewer.querySelector('img');
   let lightLock = 0;
-  function openViewer(src, label){
+  let navList = null, navIdx = 0;
+  const idxEl = viewer.querySelector('.viewer-idx');
+  function paintNav(){
+    const on = !!(navList && navList.length > 1);
+    viewer.classList.toggle('has-nav', on);
+    if(idxEl) idxEl.textContent = on ? (navIdx + 1) + ' / ' + navList.length : '';
+  }
+  function stepNav(d){
+    if(!navList || navList.length < 2 || !lightImg) return;
+    navIdx = (navIdx + d + navList.length) % navList.length;
+    lightImg.src = navList[navIdx];
+    paintNav();
+  }
+  function openViewer(src, label, list, idx){
     const ph = viewer.querySelector('.viewer-ph');
+    navList = (Array.isArray(list) && list.length) ? list : null;
+    navIdx = navList ? Math.max(0, Math.min(idx | 0, navList.length - 1)) : 0;
     if(src){
       if(!lightImg){
         lightImg = document.createElement('img');
@@ -2050,6 +2150,7 @@ window.addEventListener('resize', () => {
     lightLock = window.scrollY;
     document.body.style.overflow = 'hidden';
     viewer.classList.add('open');
+    paintNav();
   }
   function closeViewer(){
     viewer.classList.remove('open');
@@ -2058,8 +2159,13 @@ window.addEventListener('resize', () => {
     const ph = viewer.querySelector('.viewer-ph');
     setTimeout(() => { if(!viewer.classList.contains('open')){ if(lightImg) lightImg.style.display = 'none'; ph.style.display = 'none'; } }, 320);
   }
+  /* 对外：主页卡片也能打开这盏灯箱 */
+  window.openModel = function(src){ if(src) openViewer(src, ''); };
+
   viewer.addEventListener('click', e => {
     if(e.target.closest('.viewer-close')) { closeViewer(); return; }
+    if(e.target.closest('.viewer-nav.p')) { stepNav(-1); return; }
+    if(e.target.closest('.viewer-nav.n')) { stepNav(1); return; }
     if(e.target === viewer) closeViewer();     /* 只点空白遮罩才关 */
   });
 
@@ -2069,6 +2175,8 @@ window.addEventListener('resize', () => {
   function openGallery(key){
     const g = GALLERIES[key];
     if(!g) return;
+    /* 这个图集里全部的图片地址，灯箱里可以左右翻看 */
+    const imgSrcs = g.items ? g.items.filter(x => x.t !== 'vid').map(x => x.src) : (g.imgs ? g.imgs.slice() : []);
 
     titleEl.textContent = g.title;
     bodyEl.innerHTML = '';
@@ -2099,17 +2207,18 @@ window.addEventListener('resize', () => {
           img.src = it.src;
           img.alt = g.title;
           img.loading = 'lazy';
-          img.addEventListener('click', () => openViewer(it.src));
+          const myIdx = imgSrcs.indexOf(it.src);
+          img.addEventListener('click', () => openViewer(it.src, '', imgSrcs, myIdx > -1 ? myIdx : 0));
           bodyEl.appendChild(img);
         }
       });
     }else if(g.imgs && g.imgs.length){
-      g.imgs.forEach(src => {
+      g.imgs.forEach((src, i) => {
         const img = document.createElement('img');
         img.src = src;
         img.alt = g.title;
         img.loading = 'lazy';
-        img.addEventListener('click', () => openViewer(src));
+        img.addEventListener('click', () => openViewer(src, '', g.imgs, i));
         bodyEl.appendChild(img);
       });
     }else{
@@ -2140,6 +2249,10 @@ window.addEventListener('resize', () => {
   });
 
   document.addEventListener('keydown', e => {
+    if(viewer.classList.contains('open')){
+      if(e.key === 'ArrowLeft'){ stepNav(-1); return; }
+      if(e.key === 'ArrowRight'){ stepNav(1); return; }
+    }
     if(e.key !== 'Escape') return;
     if(viewer.classList.contains('open')) closeViewer();
     else if(modal.classList.contains('open')) closeGallery();
@@ -2208,8 +2321,6 @@ window.addEventListener('resize', () => {
         img.alt = b.name + (i + 1);
         img.loading = 'eager';
         img.addEventListener('load', () => {
-          const rt = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0.8;
-          if(rt > 1.3 || rt < 0.62) cell.classList.add('full');
           /* 图片撑开高度后要把手风琴面板重算，否则下面会被裁掉 */
           const acc = gridEl.closest('.acc');
           if(acc && acc.classList.contains('open')){
@@ -2218,7 +2329,7 @@ window.addEventListener('resize', () => {
           }
         });
         cell.appendChild(img);
-        cell.addEventListener('click', () => openViewer(src));
+        cell.addEventListener('click', () => openViewer(src, '', b.imgs, i));
         gridEl.appendChild(cell);
       });
     }else{
@@ -3012,6 +3123,21 @@ window.addEventListener('resize', () => {
     try{ localStorage.removeItem(KEY); localStorage.removeItem(SAK); }catch(e){}
     showToast('已恢复默认设置');
     setTimeout(function(){ try{ location.reload(); }catch(e){} }, 420);
+  });
+})();
+
+/* 主页「光遇」卡 → 点击看建模大图（复用全屏灯箱：遮罩/✕/ESC/锁滚动都在里面） */
+(function modelLightbox(){
+  document.querySelectorAll('#view-me .pcard[data-model]').forEach(function(card){
+    card.addEventListener('click', function(){
+      if(window.openModel) window.openModel(card.getAttribute('data-model'));
+    });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        if(window.openModel) window.openModel(card.getAttribute('data-model'));
+      }
+    });
   });
 })();
 
